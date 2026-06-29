@@ -313,6 +313,7 @@ body {
 .item-check {
   width: 26px;
   height: 26px;
+  min-width: 26px;
   border-radius: 50%;
   border: 2px solid var(--sage);
   cursor: pointer;
@@ -589,6 +590,52 @@ body {
   .items-scroll { padding: 14px 18px 20px; }
   .panel { width: 100%; }
 }
+/* Mobile-specific improvements (overrides) */
+@media (max-width: 760px) {
+  .main-header { flex-direction: row; align-items: center; gap: 12px; padding-top: 18px; }
+  .main-title h2 { font-size: 1.4rem; }
+  .main-title p { font-size: .78rem; }
+  /* Hide top inline Add button and use a FAB */
+  .add-btn { display: none; }
+  /* Increase touch targets */
+  .icon-btn, .tab, .item-row, .item-check { min-height: 48px; }
+  .item-row { padding: 14px; }
+  /* Floating action button */
+  .fab {
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--sage-btn);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+    border: none;
+    z-index: 30;
+  }
+  .fab:active { transform: translateY(1px); }
+
+  /* Bottom sheet panel */
+  .panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    max-height: 75vh;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 30px rgba(0,0,0,.15);
+    padding: 16px;
+    transform: translateY(0);
+  }
+  .panel-overlay.open { background: rgba(0,0,0,.35); }
+}
 </style>
 </head>
 <body>
@@ -691,6 +738,9 @@ body {
 
   </main>
 </div>
+
+<!-- Floating Add button for mobile -->
+<button class="fab" onclick="openPanel()" aria-label="Add item">＋</button>
 
 <script>
 const CATEGORIES = [
